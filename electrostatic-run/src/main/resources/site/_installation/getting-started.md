@@ -22,7 +22,7 @@ Electrostatic supports two primary setup paths. Both use the same generation cor
 - Maven 3.9.16 is the version pinned by the project Maven Wrapper; the plugin does not declare a separate minimum Maven version.
 - Internet access for dependency download on first run.
 
-The latest published release is `0.0.4`. The CLI coordinate is
+The latest published release is `0.0.6`. The CLI coordinate is
 `io.github.teggr:electrostatic-cli`; the Maven plugin coordinate is
 `io.github.teggr:electrostatic-maven-plugin`.
 
