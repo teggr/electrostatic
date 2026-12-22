@@ -6,8 +6,8 @@ A Java-based static site generator with a multi-module Maven structure.
 
 Choose the wrapper that fits your project. Both delegate to the shared generation core.
 Electrostatic requires Java 21 or newer; the repository Maven Wrapper pins Maven 3.9.16.
-The plugin does not declare a separate minimum Maven version. `0.0.4` is the latest
-published release; the current development version is `0.0.6-SNAPSHOT`.
+The plugin does not declare a separate minimum Maven version. `0.0.6` is the latest
+published release; the current development version is `0.0.7-SNAPSHOT`.
 
 | Workflow | Source directory by default | Output directory by default |
 | --- | --- | --- |

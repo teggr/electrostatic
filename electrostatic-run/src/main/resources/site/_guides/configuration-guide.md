@@ -67,7 +67,7 @@ Maven plugin exposes equivalent Maven goals.
 | Preview | `jbang io.github.teggr:electrostatic-cli:0.0.6 serve` | `mvn io.github.teggr:electrostatic-maven-plugin:0.0.6:serve` |
 | List built-in themes | `jbang io.github.teggr:electrostatic-cli:0.0.6 themes` | `mvn io.github.teggr:electrostatic-maven-plugin:0.0.6:themes` |
 
-The examples use the latest published release, `0.0.4`. The CLI artifact is
+The examples use the latest published release, `0.0.6`. The CLI artifact is
 `io.github.teggr:electrostatic-cli`; the Maven plugin is
 `io.github.teggr:electrostatic-maven-plugin`. The project requires Java 21 or newer.
 The repository Maven Wrapper pins Maven 3.9.16. The project does not declare a separate
