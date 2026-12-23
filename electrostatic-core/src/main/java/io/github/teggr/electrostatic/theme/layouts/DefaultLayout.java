@@ -6,7 +6,7 @@ import io.github.teggr.electrostatic.mermaid.MermaidJsTagCreator;
 import io.github.teggr.electrostatic.theme.includes.Footer;
 import io.github.teggr.electrostatic.theme.includes.Head;
 import io.github.teggr.electrostatic.theme.includes.Header;
-import io.github.teggr.electrostatic.theme.includes.PostHogTagCreator;
+import io.github.teggr.electrostatic.theme.includes.AnalyticsTagCreator;
 import j2html.TagCreator;
 import j2html.tags.DomContent;
 
@@ -38,7 +38,7 @@ public class DefaultLayout {
                     ),
                 Footer.create(renderModel),
                 MermaidJsTagCreator.importAndInitializeMermaidJs(),
-                PostHogTagCreator.create(renderModel.getContext().getSite())
+                AnalyticsTagCreator.create(renderModel.getContext().getSite())
             )
         );
 

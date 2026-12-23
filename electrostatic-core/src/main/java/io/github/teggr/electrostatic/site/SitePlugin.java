@@ -32,8 +32,31 @@ public class SitePlugin {
 
         Site site = (Site) unmarshaller.unmarshal(Files.newInputStream(siteConfigFile));
         configurePostHog(site);
+        configureAnalytics(site);
 
         return site;
+    }
+
+    private static void configureAnalytics(Site site) {
+        String trackerUrl = System.getenv("ELECTROSTATIC_ANALYTICS_URL");
+        String siteKey = System.getenv("ELECTROSTATIC_ANALYTICS_SITE_KEY");
+
+        Analytics analytics = site.getAnalytics();
+        boolean hasUrl = trackerUrl != null && !trackerUrl.isBlank();
+        boolean hasKey = siteKey != null && !siteKey.isBlank();
+        if (!hasUrl && !hasKey) {
+            return;
+        }
+        if (analytics == null) {
+            analytics = new Analytics();
+        }
+        if (hasUrl) {
+            analytics.setTrackerUrl(trackerUrl.trim());
+        }
+        if (hasKey) {
+            analytics.setSiteKey(siteKey.trim());
+        }
+        site.setAnalytics(analytics);
     }
 
     private static void configurePostHog(Site site) {

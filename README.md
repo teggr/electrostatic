@@ -14,6 +14,30 @@ published release; the current development version is `0.0.7-SNAPSHOT`.
 | JBang / CLI | Current directory | `generated-site/` |
 | Maven plugin | `src/main/resources/site/` | `target/generated-site/` |
 
+### Self-hosted analytics
+
+Both built-in themes can load a self-hosted [homelab-analytics](https://github.com/teggr/homelab-analytics)
+tracker. It is off by default; sites without it render exactly as before. Configure the
+tracker origin (https, no path) and the site's public key in `site-config.xml`:
+
+```xml
+<analytics>
+  <trackerUrl>https://analytics.example.com</trackerUrl>
+  <siteKey>PUBLIC_SITE_KEY</siteKey>
+</analytics>
+```
+
+or via the build environment, which overrides the XML values:
+`ELECTROSTATIC_ANALYTICS_URL` and `ELECTROSTATIC_ANALYTICS_SITE_KEY`. Both values are required.
+This emits once per page:
+
+```html
+<script src="https://analytics.example.com/tracker.js" async data-site="PUBLIC_SITE_KEY"></script>
+```
+
+When self-hosted analytics is configured it replaces PostHog, so only one tracker is rendered.
+`http` is accepted only for `localhost`.
+
 ### PostHog analytics
 
 Both built-in themes support optional PostHog pageview analytics. Set `POSTHOG_KEY`
