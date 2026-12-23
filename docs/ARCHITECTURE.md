@@ -251,3 +251,7 @@ Recommended extension workflow:
 - ../README.md for command usage, defaults, and docs-sections examples
 - ../electrostatic-core/README.md for minimal builder usage summary
 - RELEASE.md for release and publishing workflow
+
+## Analytics Injection
+
+Default, v2 and docs-derived layouts append `AnalyticsTagCreator.create(site)` after the page body. It renders a single tag: the opt-in self-hosted tracker (`<analytics>` in site-config.xml or `ELECTROSTATIC_ANALYTICS_URL`/`ELECTROSTATIC_ANALYTICS_SITE_KEY`, applied in SitePlugin) when both URL and site key are set, otherwise the existing PostHog tag, otherwise nothing.

@@ -106,6 +106,27 @@ Use `--input` and `--output` to change CLI paths, or
 `-Delectrostatic.inputDirectory` and `-Delectrostatic.outputDirectory` for Maven. The
 Maven `init` goal uses `-Delectrostatic.rootDirectory` to change its target directory.
 
+## Self-hosted analytics (opt-in)
+
+Analytics is off by default. To load a self-hosted
+[homelab-analytics](https://github.com/teggr/homelab-analytics) tracker, set the tracker
+origin and the site's public key in `site-config.xml`:
+
+```xml
+<analytics>
+  <trackerUrl>https://analytics.example.com</trackerUrl>
+  <siteKey>PUBLIC_SITE_KEY</siteKey>
+</analytics>
+```
+
+The `ELECTROSTATIC_ANALYTICS_URL` and `ELECTROSTATIC_ANALYTICS_SITE_KEY` environment
+variables override the XML values, for both the CLI and the Maven plugin. When both values
+are present each page gets one
+`<script src="https://analytics.example.com/tracker.js" async data-site="PUBLIC_SITE_KEY"></script>`;
+otherwise nothing is added. The URL must be an `https` origin without a path (`http` is
+allowed for `localhost`). A configured self-hosted tracker replaces PostHog, so only one
+tracker is rendered.
+
 ## Theme and local asset overrides
 
 The built-in themes are `default`, `docs`, and `v2`. `default` and `v2` provide general
