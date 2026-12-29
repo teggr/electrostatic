@@ -31,35 +31,35 @@ public class SitePlugin {
         Unmarshaller unmarshaller = jaxbContext.createUnmarshaller();
 
         Site site = (Site) unmarshaller.unmarshal(Files.newInputStream(siteConfigFile));
-        configurePostHog(site);
+        configureAnalytics(site);
 
         return site;
     }
 
-    private static void configurePostHog(Site site) {
-        String projectKey = System.getenv("POSTHOG_KEY");
-        String apiHost = System.getenv("POSTHOG_HOST");
+    private static void configureAnalytics(Site site) {
+        String scriptUrl = System.getenv("ANALYTICS_SCRIPT_URL");
+        String siteId = System.getenv("ANALYTICS_SITE_ID");
 
-        PostHog posthog = site.getPosthog();
-        if (projectKey != null && !projectKey.isBlank()) {
-            if (posthog == null) {
-                posthog = new PostHog();
+        Analytics analytics = site.getAnalytics();
+        if (scriptUrl != null && !scriptUrl.isBlank()) {
+            if (analytics == null) {
+                analytics = new Analytics();
             }
-            posthog.setProjectKey(projectKey.trim());
+            analytics.setScriptUrl(scriptUrl.trim());
         }
 
-        if (apiHost != null && !apiHost.isBlank()) {
-            if (posthog == null) {
-                posthog = new PostHog();
+        if (siteId != null && !siteId.isBlank()) {
+            if (analytics == null) {
+                analytics = new Analytics();
             }
-            posthog.setApiHost(apiHost.trim());
+            analytics.setSiteId(siteId.trim());
         }
 
-        if (posthog != null) {
-            if (posthog.getApiHost() == null || posthog.getApiHost().isBlank()) {
-                posthog.setApiHost("https://eu.i.posthog.com");
+        if (analytics != null) {
+            if (analytics.getScriptUrl() == null || analytics.getScriptUrl().isBlank()) {
+                analytics.setScriptUrl("https://analytics.rebelcraft.dev/tracker.js");
             }
-            site.setPosthog(posthog);
+            site.setAnalytics(analytics);
         }
     }
 }

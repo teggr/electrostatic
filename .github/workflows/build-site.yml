@@ -34,7 +34,7 @@ jobs:
 
       - name: Build site
         env:
-          POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
+          ANALYTICS_SITE_ID: ${{ secrets.ANALYTICS_SITE_ID }}
         run: |
           CLI_JAR=$(find electrostatic-cli/target -maxdepth 1 -type f -name 'electrostatic-cli-*.jar' ! -name 'original-*' -print -quit)
           test -n "$CLI_JAR"

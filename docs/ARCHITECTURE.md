@@ -225,6 +225,12 @@ Key fields in io.github.teggr.electrostatic.site.Site include:
 - theme
 - docsSections
 - docsSectionLabels
+- analytics (optional scriptUrl and siteId)
+
+Analytics configuration is read by SitePlugin from site-config.xml and can be overridden
+by ANALYTICS_SCRIPT_URL and ANALYTICS_SITE_ID environment variables. No tracker is
+emitted unless a siteId is configured. Default layouts (including docs) and the v2 layout
+add the shared analytics tag during layout rendering.
 
 Theme-specific initialization writes starter site-config.xml with defaults so later build/serve runs can auto-resolve theme and docs sections.
 

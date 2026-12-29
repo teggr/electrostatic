@@ -29,6 +29,10 @@ can override bundled assets.
   </author>
   <docsSections>installation,guides,plugins</docsSections>
   <docsSectionLabels>installation=Installation,guides=Guides,plugins=Plugins</docsSectionLabels>
+  <analytics>
+    <scriptUrl>https://analytics.rebelcraft.dev/tracker.js</scriptUrl>
+    <siteId>90fff2f2b4314ed08bb71b96caf4adff</siteId>
+  </analytics>
 </site>
 ```
 
@@ -50,6 +54,12 @@ omitted; `init` writes a starter configuration with a title,
 | `author.name`, `author.email` | Author name and email; built-in themes use `author.name` in page metadata and feed author details. |
 | `docsSections` | Comma-separated docs section keys, used by the `docs` theme. Defaults to `installation,guides,plugins` when not set. |
 | `docsSectionLabels` | Comma-separated `key=Label` pairs for docs navigation. Defaults to labels for the default sections. |
+| `analytics.scriptUrl` | Optional HTTPS tracker script URL. Defaults to `https://analytics.rebelcraft.dev/tracker.js`. |
+| `analytics.siteId` | Optional analytics site identifier. No analytics script is emitted when this is omitted or blank. |
+
+Environment variables `ANALYTICS_SCRIPT_URL` and `ANALYTICS_SITE_ID` override the
+corresponding XML values. This opt-in keeps existing sites unchanged unless a site ID
+is configured.
 
 The `docs` theme maps each section key to a folder with a leading underscore (for example,
 `guides` maps to `_guides/`). See the [docs theme guide](docs-theme-guide.html) for section
