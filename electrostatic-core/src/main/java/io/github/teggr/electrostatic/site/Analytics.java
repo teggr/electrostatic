@@ -10,8 +10,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @XmlAccessorType(XmlAccessType.FIELD)
-public class PostHog {
+public class Analytics {
 
-    private String projectKey;
-    private String apiHost;
+    private String scriptUrl;
+    private String siteId;
 }

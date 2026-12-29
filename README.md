@@ -14,23 +14,22 @@ published release; the current development version is `0.0.7-SNAPSHOT`.
 | JBang / CLI | Current directory | `generated-site/` |
 | Maven plugin | `src/main/resources/site/` | `target/generated-site/` |
 
-### PostHog analytics
+### Analytics
 
-Both built-in themes support optional PostHog pageview analytics. Set `POSTHOG_KEY`
-in the environment used to run the site build; `POSTHOG_HOST` is optional and defaults
-to the EU cloud host (`https://eu.i.posthog.com`). The project key is a public browser
-ingestion key, so it is suitable for a static-site build.
+All built-in themes support optional, opt-in page analytics. Set `ANALYTICS_SITE_ID`
+in the environment used to run the site build to emit the tracker on every page. The
+script source defaults to `https://analytics.rebelcraft.dev/tracker.js`; set
+`ANALYTICS_SCRIPT_URL` to override the source. Override URLs must use HTTPS.
 
-When no project key is configured, no analytics script is emitted. Electrostatic disables
-autocapture and session recording and uses identified-only person profiles.
+When no site ID is configured, no analytics script is emitted.
 
-You can also configure PostHog directly in `site-config.xml`:
+You can also configure analytics directly in `site-config.xml`:
 
 ```xml
-<posthog>
-  <projectKey>phc_your_project_key</projectKey>
-  <apiHost>https://eu.i.posthog.com</apiHost>
-</posthog>
+<analytics>
+  <scriptUrl>https://analytics.rebelcraft.dev/tracker.js</scriptUrl>
+  <siteId>90fff2f2b4314ed08bb71b96caf4adff</siteId>
+</analytics>
 ```
 
 Environment variables override the corresponding XML values.
